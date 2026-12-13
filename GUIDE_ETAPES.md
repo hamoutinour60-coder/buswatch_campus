@@ -18,7 +18,7 @@ flutter run
 flutter test
 ```
 Scénario de démo :
-1. Rechercher « cite » : les lignes qui passent par Cité U apparaissent.
+1. Rechercher « Cité » : les lignes qui passent par Cité U apparaissent.
 2. Ouvrir **L1**, puis Signaler : *Centre-Ville*, *Passage*, affluence 2.
 3. Le bus est affiché à Centre-Ville, avec l'ETA de Bibliothèque à +6 min, de Cité U à +14 min, etc.
 4. Signaler à nouveau L1 tout de suite : l'**anti-spam** bloque, avec un compte à rebours de 2 min.

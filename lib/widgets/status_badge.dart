@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/report.dart';
 
-/// Petite pastille colorée : état du bus.
+/// Pastille colorée qui affiche l'état du bus (Passage, Complet, Retard, Panne).
 class StatusBadge extends StatelessWidget {
   final BusStatus status;
   const StatusBadge({super.key, required this.status});
@@ -10,58 +10,45 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: status.color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: status.color.withValues(alpha: 0.5)),
+        color: status.color,
+        borderRadius: BorderRadius.circular(12),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(status.icon, size: 14, color: status.color),
-          const SizedBox(width: 4),
-          Text(
-            status.label,
-            style: TextStyle(
-              color: status.color,
-              fontWeight: FontWeight.w600,
-              fontSize: 12,
-            ),
-          ),
-        ],
+      child: Text(
+        status.label,
+        style: const TextStyle(color: Colors.white, fontSize: 12),
       ),
     );
   }
 }
 
-/// Niveau d'affluence affiché avec 3 icônes de personnes.
+/// Affluence : 3 petits bonhommes, colorés selon le niveau (1 à 3).
 class CrowdIndicator extends StatelessWidget {
-  final int level; // 1..3
+  final int level;
   const CrowdIndicator({super.key, required this.level});
 
   @override
   Widget build(BuildContext context) {
-    final active = Theme.of(context).colorScheme.primary;
-    final inactive = Theme.of(context).colorScheme.outlineVariant;
-    return Tooltip(
-      message: 'Affluence : ${crowdLabel(level)} ($level/3)',
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 1; i <= 3; i++)
-            Icon(Icons.person, size: 16, color: i <= level ? active : inactive),
-        ],
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 1; i <= 3; i++)
+          Icon(
+            Icons.person,
+            size: 16,
+            color: i <= level ? Colors.indigo : Colors.grey.shade300,
+          ),
+      ],
     );
   }
 }
 
-/// « il y a 5 min », « il y a 2 h », « il y a 3 j »
-String timeAgo(DateTime t, [DateTime? now]) {
-  final d = (now ?? DateTime.now()).difference(t);
-  if (d.inSeconds < 60) return "à l'instant";
-  if (d.inMinutes < 60) return 'il y a ${d.inMinutes} min';
-  if (d.inHours < 24) return 'il y a ${d.inHours} h';
-  return 'il y a ${d.inDays} j';
+/// Transforme une date en texte : « il y a 5 min », « il y a 2 h »...
+String timeAgo(DateTime date) {
+  final duree = DateTime.now().difference(date);
+  if (duree.inMinutes < 1) return "à l'instant";
+  if (duree.inMinutes < 60) return 'il y a ${duree.inMinutes} min';
+  if (duree.inHours < 24) return 'il y a ${duree.inHours} h';
+  return 'il y a ${duree.inDays} j';
 }

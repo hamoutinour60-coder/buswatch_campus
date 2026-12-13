@@ -21,7 +21,7 @@ Application mobile collaborative **Flutter / Dart** de suivi des bus universitai
 
 **Socle de base**
 - Base locale **SQLite** avec jeu de données initial : 4 lignes, 5 à 7 arrêts par ligne.
-- **Accueil** : liste des lignes, recherche par ligne **ou** par arrêt (sans tenir compte des accents), derniers signalements.
+- **Accueil** : liste des lignes, recherche par ligne **ou** par arrêt, derniers signalements.
 - **Détail d'une ligne** : frise des arrêts ordonnés, position du dernier bus signalé, **ETA** pour les arrêts suivants.
 - **Signalement rapide** en 4 choix : ligne, arrêt, état (`PASSAGE`, `COMPLET`, `RETARD`, `PANNE`), affluence (1 à 3).
 - **Anti-spam** : un étudiant ne peut pas re-signaler la même ligne pendant **2 minutes** (compte à rebours affiché).
