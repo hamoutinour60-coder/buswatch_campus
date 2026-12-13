@@ -11,9 +11,9 @@ Application mobile collaborative **Flutter / Dart** de suivi des bus universitai
 
 | Membre | Rôle principal | Branche(s) |
 |---|---|---|
-| NOM Prénom 1 | Données : modèles, SQLite, jeu de données, dépôt | `feat/sqlite-data` |
-| NOM Prénom 2 | Écran d'accueil, recherche, widgets, statistiques | `feat/ui-home` |
-| NOM Prénom 3 | Détail de ligne, calcul d'ETA, signalement + anti-spam, tests | `feat/eta-sqlite`, `feat/report-form` |
+| Nour HAMOUTI | Écran d'accueil, recherche, widgets, statistiques · création du dépôt GitHub · slides | `feat/ui-home` |
+| Meriem OUALI | Données : modèles, SQLite, jeu de données, dépôt · README · APK | `feat/sqlite-data` |
+| Maha AKOUCHAM | Détail de ligne, calcul d'ETA, signalement + anti-spam, tests · rapport PDF | `feat/eta-sqlite`, `feat/report-form` |
 
 ---
 
