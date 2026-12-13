@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../models/bus_line.dart';
 
-/// Carte d'une ligne dans le catalogue (écran d'accueil).
+/// Carte d'une ligne de bus dans la liste de l'accueil.
 class LineCard extends StatelessWidget {
   final BusLine line;
   final int stopCount;
-  final String? matchedStop; // arrêt trouvé par la recherche
   final VoidCallback onTap;
 
   const LineCard({
@@ -14,28 +13,21 @@ class LineCard extends StatelessWidget {
     required this.line,
     required this.stopCount,
     required this.onTap,
-    this.matchedStop,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      clipBehavior: Clip.antiAlias,
       child: ListTile(
         onTap: onTap,
+        // Rond coloré avec le code de la ligne (L1, L2...)
         leading: CircleAvatar(
           backgroundColor: line.color,
-          foregroundColor: Colors.white,
-          child: Text(line.code,
-              style: const TextStyle(fontWeight: FontWeight.bold)),
+          child: Text(line.code, style: const TextStyle(color: Colors.white)),
         ),
-        title: Text(line.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-        subtitle: Text(
-          matchedStop != null
-              ? 'Dessert : $matchedStop'
-              : '$stopCount arrêts',
-        ),
+        title: Text(line.name),
+        subtitle: Text('$stopCount arrêts'),
         trailing: const Icon(Icons.chevron_right),
       ),
     );
