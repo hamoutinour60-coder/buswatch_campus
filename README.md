@@ -1,4 +1,4 @@
-# 🚌 BusWatch Campus
+#  BusWatch Campus
 
 Application mobile collaborative **Flutter / Dart** de suivi des bus universitaires et d'estimation des heures d'arrivée (**ETA**) aux arrêts.
 
@@ -7,7 +7,7 @@ Application mobile collaborative **Flutter / Dart** de suivi des bus universitai
 
 ---
 
-## 👥 Équipe
+##  Équipe
 
 | Membre | Rôle principal | Branche(s) |
 |---|---|---|
@@ -17,7 +17,7 @@ Application mobile collaborative **Flutter / Dart** de suivi des bus universitai
 
 ---
 
-## ✨ Fonctionnalités
+##  Fonctionnalités
 
 **Socle de base**
 - Base locale **SQLite** avec jeu de données initial : 4 lignes, 5 à 7 arrêts par ligne.
@@ -32,7 +32,7 @@ Application mobile collaborative **Flutter / Dart** de suivi des bus universitai
 
 ---
 
-## 🧮 Calcul de l'ETA
+##  Calcul de l'ETA
 
 L'ETA additionne les durées inter-arrêts (`mins_from_prev`) à partir de l'heure du dernier signalement :
 
@@ -50,7 +50,7 @@ Bus signalé à Centre-Ville (arrêt 2) à 08:10
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 UI (screens / widgets)
@@ -99,7 +99,7 @@ lib/
 
 ---
 
-## 📦 Packages
+##  Packages
 
 | Package | Rôle |
 |---|---|
@@ -109,7 +109,7 @@ lib/
 
 ---
 
-## 🚀 Lancer le projet
+##  Lancer le projet
 
 Prérequis : Flutter SDK (stable), Android Studio + un émulateur ou un téléphone Android.
 
@@ -135,7 +135,7 @@ flutter build apk --release
 
 ---
 
-## 🌿 Organisation Git
+##  Organisation Git
 
 - `main` : version stable, uniquement via des merges.
 - Une branche par fonctionnalité : `feat/sqlite-data`, `feat/ui-home`, `feat/eta-sqlite`, `feat/report-form`.
