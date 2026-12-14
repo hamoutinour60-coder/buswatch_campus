@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'data/db_web_stub.dart'
+    if (dart.library.js_interop) 'data/db_web.dart';
 import 'screens/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('fr_FR');
+  await configurerBaseWeb(); // seulement utile dans Chrome
   runApp(const BusWatchApp());
 }
 
