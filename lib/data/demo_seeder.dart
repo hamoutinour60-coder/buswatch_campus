@@ -1,3 +1,4 @@
+// Initialisation de la base de données avec des lignes, arrêts et rapports de démonstration
 import 'dart:math';
 
 import 'package:sqflite/sqflite.dart';

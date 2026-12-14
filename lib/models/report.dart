@@ -1,3 +1,4 @@
+// Modèle représentant un signalement envoyé par un étudiant (statut, affluence, votes)
 import 'package:flutter/material.dart';
 
 /// Les 4 états possibles d'un bus.

@@ -1,3 +1,4 @@
+// Modèle représentant un arrêt de bus ordonné et la durée depuis l'arrêt précédent
 /// Un arrêt d'une ligne (table `bus_stops`).
 class BusStop {
   final int? id;
