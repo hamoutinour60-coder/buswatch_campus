@@ -9,8 +9,7 @@ import '../models/report.dart';
 import '../services/anti_spam_service.dart';
 import '../services/session.dart';
 
-/// Formulaire de signalement rapide : ligne, arrêt, état, affluence.
-/// Renvoie `true` (Navigator.pop) si un signalement a été enregistré.
+
 class AddReportScreen extends StatefulWidget {
   final int? initialLineId;
   const AddReportScreen({super.key, this.initialLineId});
@@ -30,7 +29,7 @@ class _AddReportScreenState extends State<AddReportScreen> {
   BusStatus _status = BusStatus.passage;
   int _crowd = 1;
 
-  Duration? _cooldown; // temps restant (anti-spam) pour la ligne choisie
+  Duration? _cooldown;
   Timer? _ticker;
   bool _saving = false;
 
@@ -68,7 +67,7 @@ class _AddReportScreenState extends State<AddReportScreen> {
     await _refreshCooldown();
   }
 
-  /// Met à jour le compte à rebours anti-spam (toutes les secondes).
+
   Future<void> _refreshCooldown() async {
     final lineId = _lineId;
     if (lineId == null) return;
@@ -95,7 +94,7 @@ class _AddReportScreenState extends State<AddReportScreen> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    // Contrôle anti-spam (vérifié en base au moment de l'envoi)
+
     final remaining = await AntiSpamService.remainingFor(_lineId!);
     if (!mounted) return;
     if (remaining != null) {
@@ -138,7 +137,7 @@ class _AddReportScreenState extends State<AddReportScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  // 1. Ligne
+
                   Text('1. Ligne', style: textTheme.titleSmall),
                   const SizedBox(height: 6),
                   DropdownButtonFormField<int>(
@@ -163,11 +162,11 @@ class _AddReportScreenState extends State<AddReportScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // 2. Arrêt
+
                   Text('2. Arrêt où tu vois le bus', style: textTheme.titleSmall),
                   const SizedBox(height: 6),
                   DropdownButtonFormField<int>(
-                    // La clé force la reconstruction quand la ligne change
+
                     key: ValueKey('stops-$_lineId-${_stops.length}'),
                     initialValue: _stopId,
                     isExpanded: true,
@@ -190,7 +189,7 @@ class _AddReportScreenState extends State<AddReportScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // 3. État
+
                   Text('3. État du bus', style: textTheme.titleSmall),
                   const SizedBox(height: 6),
                   Wrap(
@@ -214,9 +213,17 @@ class _AddReportScreenState extends State<AddReportScreen> {
                         ),
                     ],
                   ),
+                  if (_status == BusStatus.panne)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 8),
+                      child: Text(
+                        "En cas de panne, l'heure d'arrivée ne sera pas affichée.",
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    ),
                   const SizedBox(height: 16),
 
-                  // 4. Affluence
+
                   Text('4. Affluence', style: textTheme.titleSmall),
                   const SizedBox(height: 6),
                   Wrap(
