@@ -1,3 +1,4 @@
+// Modèle de données représentant une ligne de bus avec ses méthodes toMap et fromMap
 import 'package:flutter/material.dart';
 
 /// Une ligne de bus (table `bus_lines`).
