@@ -19,140 +19,168 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // 1. Les données affichées par l'écran
-  List<BusLine> lignes = [];
-  List<BusStop> arrets = [];
-  List<Report> signalements = [];
-  String recherche = '';
-  bool chargement = true;
+  // 1. Contrôleur du champ de recherche
+  final TextEditingController _searchController = TextEditingController();
+
+  // 2. Les données de l'écran
+  List<BusLine> lines = []; // toutes les lignes
+  List<BusLine> filteredLines = []; // lignes affichées (après recherche)
+  List<BusStop> stops = []; // tous les arrêts
+  List<Report> reports = []; // derniers signalements
+  bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
-    chargerDonnees();
-  }
+    _loadData();
 
-  // 2. Charger les données depuis la base SQLite
-  Future<void> chargerDonnees() async {
-    final repo = BusRepository.instance;
-    final l = await repo.getLines();
-    final a = await repo.getAllStops();
-    final s = await repo.getRecentReports(limit: 10);
-    if (!mounted) return;
-    setState(() {
-      lignes = l;
-      arrets = a;
-      signalements = s;
-      chargement = false;
+    // 3. À chaque lettre tapée, on met à jour la liste filtrée
+    _searchController.addListener(() {
+      _filterLines();
+      setState(() {});
     });
   }
 
-  // 3. Recherche : on garde une ligne si son code, son nom
-  //    ou un de ses arrêts contient le texte tapé
-  List<BusLine> lignesFiltrees() {
-    final texte = recherche.toLowerCase();
-    if (texte.isEmpty) return lignes;
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
-    return lignes.where((ligne) {
-      final dansLeNom = ligne.code.toLowerCase().contains(texte) ||
-          ligne.name.toLowerCase().contains(texte);
-      final dansUnArret = arrets.any((arret) =>
-          arret.lineId == ligne.id &&
-          arret.name.toLowerCase().contains(texte));
-      return dansLeNom || dansUnArret;
-    }).toList();
+  // 4. Charger les données depuis la base SQLite
+  Future<void> _loadData() async {
+    final repo = BusRepository.instance;
+    lines = await repo.getLines();
+    stops = await repo.getAllStops();
+    reports = await repo.getRecentReports(limit: 10);
+    _filterLines();
+    if (!mounted) return;
+    setState(() {
+      isLoading = false;
+    });
+  }
+
+  // 5. Recherche : on garde une ligne si son code, son nom
+  //    ou le nom d'un de ses arrêts contient le texte tapé
+  void _filterLines() {
+    String searchTerm = _searchController.text.toLowerCase();
+    if (searchTerm.isEmpty) {
+      filteredLines = List.of(lines);
+    } else {
+      filteredLines = lines.where((line) =>
+          line.code.toLowerCase().contains(searchTerm) ||
+          line.name.toLowerCase().contains(searchTerm) ||
+          stops.any((stop) =>
+              stop.lineId == line.id &&
+              stop.name.toLowerCase().contains(searchTerm))).toList();
+    }
   }
 
   // Nombre d'arrêts d'une ligne
-  int nombreArrets(BusLine ligne) {
-    return arrets.where((arret) => arret.lineId == ligne.id).length;
+  int _stopCount(BusLine line) {
+    return stops.where((stop) => stop.lineId == line.id).length;
   }
 
-  // 4. Navigation vers les autres écrans
-  Future<void> ouvrirLigne(BusLine ligne) async {
+  // 6. Navigation vers les autres écrans
+  Future<void> _openLine(BusLine line) async {
     await Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => LineDetailScreen(line: ligne)),
+      MaterialPageRoute(builder: (context) => LineDetailScreen(line: line)),
     );
-    chargerDonnees(); // on recharge au retour
+    _loadData(); // on recharge au retour
   }
 
-  Future<void> ouvrirSignalement() async {
+  Future<void> _openReportForm() async {
     await Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const AddReportScreen()),
+      MaterialPageRoute(builder: (context) => const AddReportScreen()),
     );
-    chargerDonnees();
+    _loadData();
   }
 
-  void ouvrirStatistiques() {
+  void _openStats() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const StatsScreen()),
+      MaterialPageRoute(builder: (context) => const StatsScreen()),
     );
   }
 
-  // 5. L'interface
+  // 7. L'interface
   @override
   Widget build(BuildContext context) {
-    final liste = lignesFiltrees();
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('BusWatch Campus'),
         actions: [
+          // Bouton des statistiques
           IconButton(
             icon: const Icon(Icons.bar_chart),
-            onPressed: ouvrirStatistiques,
+            onPressed: _openStats,
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: ouvrirSignalement,
+        onPressed: _openReportForm,
         icon: const Icon(Icons.campaign),
         label: const Text('Signaler un bus'),
       ),
-      body: chargement
+      body: isLoading
           ? const Center(child: CircularProgressIndicator())
-          : ListView(
+          : SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: 80),
-              children: [
-                // Barre de recherche
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: TextField(
-                    decoration: const InputDecoration(
-                      hintText: 'Rechercher une ligne ou un arrêt...',
-                      prefixIcon: Icon(Icons.search),
-                      border: OutlineInputBorder(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Champ de recherche
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: TextField(
+                      controller: _searchController,
+                      decoration: const InputDecoration(
+                        hintText: 'Rechercher une ligne ou un arrêt...',
+                        prefixIcon: Icon(Icons.search),
+                        border: OutlineInputBorder(),
+                      ),
                     ),
-                    onChanged: (texte) => setState(() => recherche = texte),
-                  ),
-                ),
-
-                // Liste des lignes
-                titre('Lignes (${liste.length})'),
-                for (final ligne in liste)
-                  LineCard(
-                    line: ligne,
-                    stopCount: nombreArrets(ligne),
-                    onTap: () => ouvrirLigne(ligne),
                   ),
 
-                // Derniers signalements
-                titre('Derniers signalements'),
-                for (final s in signalements) ReportTile(report: s),
-              ],
+                  // Liste des lignes
+                  _title('Lignes (${filteredLines.length})'),
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: filteredLines.length,
+                    itemBuilder: (context, index) {
+                      return LineCard(
+                        line: filteredLines[index],
+                        stopCount: _stopCount(filteredLines[index]),
+                        onTap: () => _openLine(filteredLines[index]),
+                      );
+                    },
+                  ),
+
+                  // Derniers signalements
+                  _title('Derniers signalements'),
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: reports.length,
+                    itemBuilder: (context, index) {
+                      return ReportTile(report: reports[index]);
+                    },
+                  ),
+                ],
+              ),
             ),
     );
   }
 
   // Petit titre de section
-  Widget titre(String texte) {
+  Widget _title(String text) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
       child: Text(
-        texte,
+        text,
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
       ),
     );

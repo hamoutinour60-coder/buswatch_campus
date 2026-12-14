@@ -20,6 +20,7 @@ dependencies:
 
   # Graphiques (écran statistiques)
   fl_chart: ^0.70.2
+  sqflite_common_ffi_web: ^1.3.2
 
 dev_dependencies:
   flutter_test:
