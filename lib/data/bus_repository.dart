@@ -1,3 +1,4 @@
+// Couche d'accès aux données SQLite pour lire les lignes/arrêts et gérer les signalements
 import 'package:sqflite/sqflite.dart';
 
 import '../models/bus_line.dart';

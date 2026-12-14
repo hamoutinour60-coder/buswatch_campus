@@ -1,3 +1,4 @@
+// Création et gestion de la base de données locale SQLite (tables bus_lines, bus_stops, reports)
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
